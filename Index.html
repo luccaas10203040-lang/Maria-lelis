@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Lelis Acessórios — Controle Financeiro & Catálogo</title>
+  <meta name="theme-color" content="#7FA9D9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Maria Lelis" />
+
+  <!-- Ícone Oficial da Marca para Tela Inicial (Substitui o raio roxo do Tiiny Host) -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='25%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23CBE0F7'/%3E%3Cstop offset='55%25' stop-color='%23A9C8EB'/%3E%3Cstop offset='100%25' stop-color='%237FA9D9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='140' height='140' fill='url(%23g)'/%3E%3Ccircle cx='70' cy='70' r='56' fill='none' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3Cg transform='translate(70,22)' fill='%23FFFFFF'%3E%3Cpath d='M-2,0 C-16,-11 -28,-3 -22,6 C-16,12 -6,6 -2,2 Z'/%3E%3Cpath d='M2,0 C16,-11 28,-3 22,6 C16,12 6,6 2,2 Z'/%3E%3Ccircle cx='0' cy='0' r='3.5'/%3E%3C/g%3E%3Ctext x='70' y='69' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='22'%3EMaria%3C/text%3E%3Ctext x='70' y='91' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='20'%3ELelis%3C/text%3E%3Ccircle cx='70' cy='109' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link id="app-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="app-manifest" rel="manifest" href="" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Montserrat & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            serenity: {
+              50: '#F6FAFF',
+              100: '#EBF3FC',
+              200: '#D4E5F8',
+              300: '#A9C8EB',
+              400: '#7FA9D9',
+              500: '#6897CE',
+              600: '#5D8CC4',
+              700: '#4973A8',
+              800: '#395B87',
+              900: '#274061',
+            },
+            silver: {
+              100: '#F8FAFC',
+              200: '#EDF1F7',
+              300: '#D8E0EA',
+              400: '#B8C4D4',
+              500: '#94A3B8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --serenity-main: #7FA9D9;
+      --serenity-pastel: #A9C8EB;
+      --serenity-deep: #5D8CC4;
+      --serenity-soft: #EBF3FC;
+      --serenity-bg: #F6FAFF;
+      --silver-border: #D8E0EA;
+      --silver-accent: #B8C4D4;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #FFFFFF 0%, var(--serenity-bg) 45%, var(--serenity-soft) 100%);
+      color: #1E293B;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Modo Noturno Azul-Marinho Harmonizado */
+    body.dark-theme {
+      background: radial-gradient(circle at top center, #142236 0%, #0A111D 100%) !important;
+      color: #F1F5F9 !important;
+    }
+    body.dark-theme header,
+    body.dark-theme footer {
+      background-color: rgba(16, 27, 45, 0.94) !important;
+      border-color: #263B59 !important;
+    }
+    body.dark-theme .ml-card {
+      background: #142236 !important;
+      border-color: #2A4061 !important;
+      color: #F1F5F9 !important;
+      box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.55) !important;
+    }
+    body.dark-theme .ml-card::after {
+      border-color: rgba(169, 200, 235, 0.14) !important;
+    }
+    body.dark-theme .bg-white,
+    body.dark-theme .bg-white\/90,
+    body.dark-theme .bg-white\/85,
+    body.dark-theme .bg-white\/95 {
+      background-color: #182942 !important;
+      border-color: #2E466B !important;
+      color: #F1F5F9 !important;
+    }
+    body.dark-theme .bg-serenity-50,
+    body.dark-theme .bg-serenity-50\/80,
+    body.dark-theme .bg-serenity-50\/90,
+    body.dark-theme .bg-serenity-50\/50,
+    body.dark-theme .bg-serenity-100,
+    body.dark-theme .bg-serenity-100\/80,
+    body.dark-theme .bg-serenity-100\/95,
+    body.dark-theme .bg-slate-50,
+    body.dark-theme .bg-slate-100 {
+      background-color: #101C2E !important;
+      border-color: #2A4061 !important;
+      color: #E2E8F0 !important;
+    }
+    body.dark-theme .bg-gradient-to-br.from-white.to-serenity-50 {
+      background: linear-gradient(135deg, #142236 0%, #1B314F 100%) !important;
+    }
+    body.dark-theme .bg-amber-50\/80 {
+      background-color: rgba(120, 53, 15, 0.25) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
+    }
+    body.dark-theme .bg-rose-50 {
+      background-color: rgba(136, 19, 55, 0.25) !important;
+      border-color: rgba(244, 63, 94, 0.35) !important;
+    }
+    body.dark-theme .guide-box {
+      background: linear-gradient(135deg, #132238 0%, #1B3252 100%) !important;
+      border-color: #355685 !important;
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.45) !important;
+    }
+    body.dark-theme .jewel-interactive {
+      background-color: #182942 !important;
+      border-color: #2E466B !important;
+    }
+    body.dark-theme .jewel-interactive:hover {
+      background-color: #1E3352 !important;
+      border-color: #7FA9D9 !important;
+    }
+    body.dark-theme .jewel-interactive.border-serenity-600 {
+      background-color: #223B61 !important;
+      border-color: #93B9E4 !important;
+      box-shadow: 0 0 0 1px #93B9E4, 0 8px 20px -4px rgba(0, 0, 0, 0.5) !important;
+    }
+    body.dark-theme .pay-btn.border-serenity-600 {
+      background-color: #223B61 !important;
+      border-color: #93B9E4 !important;
+      color: #FFFFFF !important;
+    }
+    body.dark-theme .speriod-btn.bg-white {
+      background-color: #243E63 !important;
+      color: #FFFFFF !important;
+    }
+    body.dark-theme .tab-btn:not(.active-tab) {
+      color: #CBD5E1 !important;
+      border-color: #2A4061 !important;
+    }
+    body.dark-theme .tab-btn:not(.active-tab):hover {
+      color: #FFFFFF !important;
+      background-color: rgba(127, 169, 217, 0.12) !important;
+    }
+    body.dark-theme .text-slate-900,
+    body.dark-theme .text-slate-800,
+    body.dark-theme .text-serenity-900,
+    body.dark-theme .text-serenity-800 {
+      color: #F8FAFC !important;
+    }
+    body.dark-theme .text-serenity-700,
+    body.dark-theme .text-serenity-600 {
+      color: #A9C8EB !important;
+    }
+    body.dark-theme .text-amber-900,
+    body.dark-theme .text-amber-800,
+    body.dark-theme .text-amber-700 {
+      color: #FCD34D !important;
+    }
+    body.dark-theme .text-emerald-700,
+    body.dark-theme .text-emerald-600 {
+      color: #34D399 !important;
+    }
+    body.dark-theme .text-rose-700,
+    body.dark-theme .text-rose-600 {
+      color: #FB7185 !important;
+    }
+    body.dark-theme .text-slate-700,
+    body.dark-theme .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    body.dark-theme .text-slate-500,
+    body.dark-theme .text-slate-400 {
+      color: #94A3B8 !important;
+    }
+    body.dark-theme input,
+    body.dark-theme select {
+      background-color: #0D1726 !important;
+      border-color: #324C73 !important;
+      color: #F8FAFC !important;
+    }
+    body.dark-theme input::placeholder {
+      color: #64748B !important;
+    }
+    body.dark-theme .border-slate-200,
+    body.dark-theme .border-slate-100,
+    body.dark-theme .border-silver-300,
+    body.dark-theme .border-serenity-200,
+    body.dark-theme .border-serenity-300,
+    body.dark-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #2A4061 !important;
+    }
+    body.dark-theme .jewel-interactive::before {
+      background: linear-gradient(120deg, transparent 0%, rgba(169, 200, 235, 0.18) 50%, transparent 100%);
+    }
+
+    /* Cartão com Borda Dupla Prateada e Perolada */
+    .ml-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--silver-border);
+      box-shadow: 0 8px 24px -6px rgba(127, 169, 217, 0.24), 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .ml-card::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: inherit;
+      border: 1px solid rgba(216, 224, 234, 0.55);
+      pointer-events: none;
+    }
+
+    /* Cartão Interativo de Joia com Brilho Prateado (Shimmer) */
+    .jewel-interactive {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .jewel-interactive::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .jewel-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px -6px rgba(127, 169, 217, 0.38);
+      border-color: var(--serenity-main);
+    }
+    .jewel-interactive:hover::before {
+      left: 140%;
+    }
+    .jewel-interactive:active,
+    .jewel-interactive.touch-pressed {
+      transform: scale(0.95) !important;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Brilho prateado periódico automático em telas touch (sem mouse) */
+    @media (hover: none) and (pointer: coarse) {
+      .jewel-interactive::before {
+        animation: mobileShimmerSweep 5.5s ease-in-out infinite;
+      }
+      .jewel-interactive:nth-child(2n)::before {
+        animation-delay: 1.4s;
+      }
+      .jewel-interactive:nth-child(3n)::before {
+        animation-delay: 2.8s;
+      }
+    }
+    @keyframes mobileShimmerSweep {
+      0%, 72% { left: -120%; }
+      92%, 100% { left: 140%; }
+    }
+
+    /* Feedback de mola ao tocar em botões e opções no celular */
+    .touch-spring {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .touch-spring:active,
+    .touch-spring.touch-pressed {
+      transform: scale(0.93) !important;
+    }
+
+    /* Barra de navegação mobile com scroll suave e sem scrollbar aparente */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+
+    /* Animação da pílula flutuante da sacola no celular */
+    @keyframes mobileFabBounce {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-7px) scale(1.06); }
+      70% { transform: translateY(2px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .fab-bounce {
+      animation: mobileFabBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Caixa de Ajuda / Guia Visual no topo de cada menu */
+    .guide-box {
+      background: linear-gradient(135deg, #F6FAFF 0%, #EBF3FC 100%);
+      border: 1.5px solid #A9C8EB;
+      box-shadow: 0 6px 18px -6px rgba(93, 140, 196, 0.22);
+    }
+
+    /* Botão Azul Serenity com Efeito Ripple */
+    .btn-serenity {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--serenity-pastel) 0%, var(--serenity-main) 55%, var(--serenity-deep) 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 16px -3px rgba(93, 140, 196, 0.45);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-serenity:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 20px -3px rgba(93, 140, 196, 0.55);
+    }
+    .btn-serenity:active {
+      transform: scale(0.98);
+    }
+
+    .ripple-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    .brand-script {
+      font-family: 'Great Vibes', cursive;
+      text-shadow: 0 2px 6px rgba(93, 140, 196, 0.22);
+    }
+    .brand-tracked {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.30em;
+    }
+
+    /* Pílula Deslizante da Barra de Navegação */
+    .nav-container {
+      position: relative;
+    }
+    #nav-sliding-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 12px;
+      left: 0;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, var(--serenity-pastel) 0%, var(--serenity-deep) 100%);
+      box-shadow: 0 6px 16px -3px rgba(93, 140, 196, 0.48);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      transition: color 0.25s ease, transform 0.18s ease;
+    }
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+    .tab-btn.active-tab {
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+    }
+
+    /* Animações Direcionais de Transição de Abas */
+    .slide-from-right {
+      animation: slideFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide-from-left {
+      animation: slideFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translateX(22px) scale(0.99); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-22px) scale(0.99); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Pulso na Sacola quando adiciona item */
+    .bag-pulse {
+      animation: bagPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes bagPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(127, 169, 217, 0.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* Partículas da Celebração */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      font-size: 18px;
+      animation: sparkleFloat 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkleFloat {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col antialiased selection:bg-serenity-200 selection:text-serenity-900">
+
+  <!-- Notificação Flutuante -->
+  <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Modal de Celebração de Venda Concluída -->
+  <div id="celebration-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="ml-card bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl slide-from-right">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-serenity-200 via-serenity-400 to-serenity-600 text-white flex items-center justify-center text-3xl shadow-md mb-3">
+        🩵
+      </div>
+      <span class="text-[11px] font-bold uppercase tracking-widest text-serenity-700">✦ Maria Lelis Acessórios ✦</span>
+      <h3 class="text-xl font-extrabold text-slate-900 mt-1">Venda Registrada!</h3>
+      <p id="celebration-details" class="text-xs text-slate-600 mt-1.5">Pagamento confirmado no Pix</p>
+
+      <div class="my-4 bg-serenity-50 rounded-2xl p-4 border border-serenity-200">
+        <span class="text-[11px] font-bold uppercase text-serenity-700">Valor Recebido</span>
+        <div id="celebration-amount" class="text-3xl font-extrabold text-emerald-600 mt-0.5">R$ 20,00</div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="copyLastReceiptWhatsApp()" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shadow-xs">
+          📲 Copiar Comprovante p/ Cliente
+        </button>
+        <button type="button" onclick="closeCelebrationModal()" class="flex-1 py-3 px-4 rounded-2xl btn-serenity text-xs font-extrabold">
+          Continuar Vendendo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="ml-card bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl slide-from-right">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-serenity-100 text-serenity-700 border border-serenity-300 flex items-center justify-center font-bold text-base shrink-0">✦</div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirmar ação</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-6">Tem certeza que deseja continuar?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel" class="px-4 py-2.5 rounded-2xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+        <button id="confirm-ok" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition">Sim, confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faixa de Modo Exemplo -->
+  <div id="demo-banner" class="bg-gradient-to-r from-serenity-800 via-serenity-700 to-serenity-800 text-white text-xs px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-serenity-600">
+    <div class="flex items-center gap-2">
+      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">✦ Exemplo</span>
+      <span>Você está vendo alguns lançamentos de teste para aprender a mexer.</span>
+    </div>
+    <button onclick="promptClearDemoData()" class="px-3.5 py-1.5 rounded-full bg-white text-serenity-900 hover:bg-serenity-50 font-bold text-xs transition shadow-xs">
+      Limpar dados de exemplo e começar do zero
+    </button>
+  </div>
+
+  <!-- Cabeçalho Maria Lelis Acessórios (Padrão Original Intacto) -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-silver-300 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between py-3 gap-3">
+
+        <!-- Emblema Circular Azul Serenity com Laço e Pérola -->
+        <div class="flex items-center gap-3">
+          <div class="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 select-none drop-shadow-sm transition-transform duration-300 hover:scale-105">
+            <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible" aria-label="Logo Maria Lelis Acessórios">
+              <defs>
+                <radialGradient id="serenityDisc" cx="35%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#CBE0F7"/>
+                  <stop offset="55%" stop-color="#A9C8EB"/>
+                  <stop offset="100%" stop-color="#7FA9D9"/>
+                </radialGradient>
+                <linearGradient id="silverRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="30%" stop-color="#CBD5E1"/>
+                  <stop offset="65%" stop-color="#F8FAFC"/>
+                  <stop offset="100%" stop-color="#94A3B8"/>
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#DCEBFA"/>
+                  <stop offset="50%" stop-color="#9CC0E8"/>
+                  <stop offset="100%" stop-color="#6F99C9"/>
+                </linearGradient>
+                <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="60%" stop-color="#F1F5F9"/>
+                  <stop offset="100%" stop-color="#CBD5E1"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="70" cy="72" r="62" fill="url(#serenityDisc)" />
+              <circle cx="70" cy="72" r="59.5" fill="none" stroke="url(#silverRim)" stroke-width="2.2" />
+              <circle cx="70" cy="72" r="55.5" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1" />
+
+              <!-- Laço de Cetim -->
+              <g transform="translate(70, 17)">
+                <path d="M-5,3 Q-22,12 -32,25 Q-24,23 -19,27 Q-11,14 -3,5 Z" fill="url(#ribbonGrad)" stroke="#FFFFFF" stroke-width="0.6"/>
+                <path d="M5,3 Q22,12 32,25 Q24,23 19,27 Q11,14 3,5 Z" fill="url(#ribbonGrad)" stroke="#FFFFFF" stroke-width="0.6"/>
+                <path d="M-2,0 C-18,-13 -31,-4 -24,6 C-18,13 -6,6 -2,2 Z" fill="url(#ribbonGrad)" stroke="#FFFFFF" stroke-width="0.8"/>
+                <path d="M2,0 C18,-13 31,-4 24,6 C18,13 6,6 2,2 Z" fill="url(#ribbonGrad)" stroke="#FFFFFF" stroke-width="0.8"/>
+                <path d="M0,4 C-4.5,0 -5.5,-4.5 -2.5,-6 C-0.8,-6.8 0,-5.2 0,-4.5 C0,-5.2 0.8,-6.8 2.5,-6 C5.5,-4.5 4.5,0 0,4 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.7"/>
+              </g>
+
+              <path d="M40,48 Q55,44 68,47 C66,42 69,39 70,42 C71,39 74,42 72,47 Q85,44 100,48" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M26,56 L27.3,59.2 L30.5,60.5 L27.3,61.8 L26,65 L24.7,61.8 L21.5,60.5 L24.7,59.2 Z" fill="#FFFFFF" opacity="0.95"/>
+              <path d="M114,56 L115.3,59.2 L118.5,60.5 L115.3,61.8 L114,65 L112.7,61.8 L109.5,60.5 L112.7,59.2 Z" fill="#FFFFFF" opacity="0.95"/>
+
+              <text x="70" y="76" text-anchor="middle" fill="#FFFFFF" font-family="'Great Vibes', cursive" font-size="25" style="filter: drop-shadow(0px 1px 2px rgba(46,80,123,0.35));">Maria Lelis</text>
+
+              <line x1="27" y1="88" x2="39" y2="88" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+              <text x="70" y="90.5" text-anchor="middle" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="6.3" font-weight="600" letter-spacing="2.3">✦ ACESSÓRIOS ✦</text>
+              <line x1="101" y1="88" x2="113" y2="88" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+
+              <!-- Lacinho e Pérola -->
+              <g transform="translate(70, 102)">
+                <path d="M-24,2 Q-12,-2 -2,0 Q-9,-5 -11,-2 Q-11,2 -2,0" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+                <path d="M24,2 Q12,-2 2,0 Q9,-5 11,-2 Q11,2 2,0" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+                <path d="M-1,1 L-5,7 M1,1 L5,7" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round"/>
+                <circle cx="0" cy="9" r="3.6" fill="url(#pearlGrad)" stroke="#CBD5E1" stroke-width="0.6"/>
+              </g>
+
+              <path d="M70,118 L70.9,120.1 L73,121 L70.9,121.9 L70,124 L69.1,121.9 L67,121 L69.1,120.1 Z" fill="#FFFFFF" opacity="0.9"/>
+            </svg>
+          </div>
+
+          <div>
+            <h1 id="header-store-name" class="brand-script text-3xl sm:text-4xl text-serenity-800 leading-none pt-1">Maria Lelis</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-serenity-400 text-[10px]">— ✦</span>
+              <span class="brand-tracked text-[10px] sm:text-[11px] font-bold uppercase text-serenity-700">ACESSÓRIOS</span>
+              <span class="text-serenity-400 text-[10px]">✦ —</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Aço Inox 316L • Controle Interativo de Vendas, Descontos & Gastos</p>
+          </div>
+        </div>
+
+        <!-- Botão Modo Claro/Noturno & Resumo Rápido de Hoje -->
+        <div class="flex items-center gap-2">
+          <div onclick="switchTab('summary'); setSummaryPeriod('today');" class="cursor-pointer hidden md:flex flex-col text-right mr-2 bg-serenity-50 hover:bg-serenity-100 px-3.5 py-1.5 rounded-2xl border border-serenity-200 transition">
+            <span class="text-[10px] font-bold uppercase text-serenity-700">Vendido Hoje</span>
+            <span id="header-today-total" class="text-sm font-extrabold text-emerald-600">R$ 0,00</span>
+          </div>
+
+          <button onclick="toggleAllGuides()" id="toggle-guides-btn" title="Mostrar ou esconder as dicas de ajuda em todas as telas" class="px-3 py-2 rounded-2xl bg-serenity-50 hover:bg-serenity-100 text-serenity-800 border border-serenity-200 text-xs font-bold transition flex items-center gap-1">
+            <span>💡</span>
+            <span class="hidden sm:inline">Dicas</span>
+          </button>
+
+          <button onclick="toggleDarkMode()" id="theme-toggle-btn" title="Mudar cor de fundo (Claro / Noturno)" class="p-2.5 rounded-2xl bg-serenity-50 hover:bg-serenity-100 text-serenity-800 border border-serenity-200 text-xs font-bold transition">
+            🌙
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU PRINCIPAL COM PÍLULA DESLIZANTE ANIMADA -->
+      <nav id="main-nav" class="nav-container no-scrollbar flex gap-1.5 overflow-x-auto pb-3 pt-1" aria-label="Menu Principal">
+        <div id="nav-sliding-pill"></div>
+
+        <button onclick="switchTab('sell')" data-tab="sell" data-idx="0" class="tab-btn touch-spring active-tab px-4 py-2.5 rounded-2xl border border-transparent text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5">
+          <span>⚡ Registrar Venda</span>
+        </button>
+
+        <button onclick="switchTab('catalog')" data-tab="catalog" data-idx="1" class="tab-btn touch-spring px-4 py-2.5 rounded-2xl border border-silver-300/70 text-slate-700 hover:text-serenity-900 text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
+          <span>🛍️ Catálogo & Preços</span>
+        </button>
+
+        <button onclick="switchTab('summary')" data-tab="summary" data-idx="2" class="tab-btn touch-spring px-4 py-2.5 rounded-2xl border border-silver-300/70 text-slate-700 hover:text-serenity-900 text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
+          <span>📊 Resumo & Gráficos</span>
+        </button>
+
+        <button onclick="switchTab('expenses')" data-tab="expenses" data-idx="3" class="tab-btn touch-spring px-4 py-2.5 rounded-2xl border border-silver-300/70 text-slate-700 hover:text-serenity-900 text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
+          <span>💸 Gastos da Loja</span>
+        </button>
+
+        <button onclick="switchTab('settings')" data-tab="settings" data-idx="4" class="tab-btn touch-spring px-4 py-2.5 rounded-2xl border border-silver-300/70 text-slate-700 hover:text-serenity-900 text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
+          <span>⚙️ Ajustar Painel</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Indicador Sutil de Deslize para Celular -->
+  <div class="md:hidden bg-serenity-50/90 border-b border-serenity-200/70 px-4 py-1.5 flex items-center justify-between text-[11px] text-serenity-800 font-semibold">
+    <span>👈 Deslize o dedo para trocar de tela 👉</span>
+    <span id="mobile-step-dots" class="flex items-center gap-1.5">
+      <span class="w-3.5 h-1.5 rounded-full bg-serenity-600 transition-all duration-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-serenity-300 transition-all duration-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-serenity-300 transition-all duration-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-serenity-300 transition-all duration-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-serenity-300 transition-all duration-300"></span>
+    </span>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL (Com respiro inferior extra pb-36 para não ser coberto pela barra do Tiiny Host) -->
+  <main id="swipe-main-area" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-36 md:pb-20 space-y-6 transition-transform duration-150 ease-out">
+
+    <!-- ===================================================================== -->
+    <!-- ABA 1: ⚡ REGISTRAR VENDA (CAIXA RÁPIDO PRESENCIAL)                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-sell" class="tab-content space-y-5">
+
+      <!-- GUIA EXPLICATIVO DA ABA -->
+      <div class="guide-box rounded-3xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-white text-serenity-700 border border-serenity-300 flex items-center justify-center text-base shrink-0">💡</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-serenity-900">Como usar esta tela: Registrar Venda</h2>
+              <p class="text-xs text-slate-700 mt-0.5"><strong>Para que serve:</strong> Aqui você anota cada venda feita pessoalmente para a cliente, aplica desconto se der e marca como ela pagou.</p>
+            </div>
+          </div>
+          <button onclick="toggleGuideContent('guide-sell')" class="text-[11px] font-bold text-serenity-700 hover:underline shrink-0 bg-white/85 px-2.5 py-1 rounded-full border border-serenity-200">
+            Ocultar/Ver passos
+          </button>
+        </div>
+        <div id="guide-sell" class="mt-3 pt-3 border-t border-serenity-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-800">
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">1º Passo — Toque na joia</strong>
+            Escolha a peça vendida (e a cor, se tiver). O valor oficial já aparece sozinho!
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">2º Passo — Levou várias peças?</strong>
+            Toque em <strong>"+ Adicionar na Sacola"</strong> para juntar todas as peças da mesma cliente.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">3º Passo — Finalize a venda</strong>
+            Coloque desconto (opcional), escolha <strong>Pix, Dinheiro ou Cartão</strong> e toque em <strong>Confirmar Venda</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- COLUNA ESQUERDA: ESCOLHA DA JOIA & COR (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- Passo 1: Botões Grandes das Joias -->
+          <div class="ml-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-slate-900">1. Qual joia a cliente escolheu?</h3>
+              <span class="text-[11px] font-semibold text-serenity-700 bg-serenity-50 px-2.5 py-1 rounded-full border border-serenity-200">Toque para selecionar</span>
+            </div>
+
+            <div id="pos-products-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Botões das 10 peças gerados via JS -->
+            </div>
+          </div>
+
+          <!-- Passo 2: Cor / Variação & Quantidade -->
+          <div class="ml-card rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-serenity-100">
+              <div>
+                <span class="text-[11px] font-bold uppercase text-serenity-600">Peça Selecionada Agora</span>
+                <h4 id="pos-selected-title" class="text-lg font-extrabold text-slate-900">Colar Coração — R$ 20,00</h4>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="pos-unit-price" class="text-xs font-bold text-slate-600">Valor (R$):</label>
+                <input type="number" id="pos-unit-price" min="0" step="0.01" value="20.00" oninput="updatePosTotals()" class="w-24 px-2.5 py-1.5 rounded-xl border border-silver-300 text-sm font-extrabold text-serenity-800 text-right">
+              </div>
+            </div>
+
+            <!-- Seletor de Cor / Variação -->
+            <div id="pos-variants-wrapper" class="space-y-2">
+              <span class="block text-xs font-bold text-slate-700">Escolha a cor ou modelo:</span>
+              <div id="pos-variants-list" class="flex flex-wrap gap-1.5">
+                <!-- Bolinhas de cor via JS -->
+              </div>
+            </div>
+
+            <!-- Quantidade & Botão Adicionar na Sacola -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-700">Quantidade:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="changePosQty(-1)" class="touch-spring w-9 h-9 rounded-xl bg-white border border-silver-300 text-slate-800 font-extrabold text-lg hover:bg-serenity-100 transition">−</button>
+                  <span id="pos-qty-display" class="w-8 text-center text-base font-extrabold text-slate-900">1</span>
+                  <button type="button" onclick="changePosQty(1)" class="touch-spring w-9 h-9 rounded-xl bg-white border border-silver-300 text-slate-800 font-extrabold text-lg hover:bg-serenity-100 transition">+</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="addPosItemToBag()" class="ripple-effect touch-spring px-4 py-3 rounded-2xl bg-serenity-100 hover:bg-serenity-200 text-serenity-900 border border-serenity-300 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+                <span>🛍️ + Adicionar na Sacola (Mais Peças)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: SACOLA, DESCONTO, PAGAMENTO & FECHAMENTO (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div id="pos-bag-card" class="ml-card rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-extrabold text-slate-900">2. Sacola da Cliente</h3>
+                <span id="bag-count-pill" class="px-2 py-0.5 rounded-full bg-serenity-100 text-serenity-900 border border-serenity-300 text-[11px] font-extrabold">1 peça</span>
+              </div>
+              <button type="button" id="clear-bag-btn" onclick="clearPosBag()" class="hidden text-xs text-rose-600 font-bold hover:underline">Limpar sacola</button>
+            </div>
+
+            <!-- Itens na Sacola -->
+            <div class="bg-serenity-50/80 rounded-2xl p-3 border border-serenity-200 space-y-2">
+              <div id="pos-bag-items" class="space-y-2 text-xs">
+                <!-- Preenchido via JS -->
+              </div>
+            </div>
+
+            <!-- Desconto Simples -->
+            <div class="bg-amber-50/80 rounded-2xl p-3.5 border border-amber-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-amber-900">Deu algum desconto? (Opcional)</label>
+                <div class="inline-flex rounded-xl bg-white p-0.5 border border-amber-200 text-xs">
+                  <button type="button" id="pos-disc-brl" onclick="setPosDiscountMode('BRL')" class="px-2.5 py-1 rounded-lg font-bold bg-amber-600 text-white transition">R$</button>
+                  <button type="button" id="pos-disc-pct" onclick="setPosDiscountMode('PCT')" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 transition">%</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="number" id="pos-discount-val" min="0" step="0.01" value="0" oninput="updatePosTotals()" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-bold text-slate-800">
+                <span id="pos-discount-summary" class="text-xs font-bold text-amber-800 whitespace-nowrap">- R$ 0,00</span>
+              </div>
+            </div>
+
+            <!-- Forma de Pagamento em Botões Grandes -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">Como a cliente pagou?</label>
+              <div class="grid grid-cols-3 gap-2" id="pos-payment-buttons">
+                <button type="button" onclick="selectPosPayment('Pix')" data-pay="Pix" class="pay-btn touch-spring py-2.5 px-2 rounded-2xl border-2 border-serenity-600 bg-serenity-100 text-serenity-900 font-extrabold text-xs transition">
+                  💠 Pix
+                </button>
+                <button type="button" onclick="selectPosPayment('Dinheiro')" data-pay="Dinheiro" class="pay-btn touch-spring py-2.5 px-2 rounded-2xl border border-silver-300 bg-white text-slate-700 font-bold text-xs hover:bg-serenity-50 transition">
+                  💵 Dinheiro
+                </button>
+                <button type="button" onclick="selectPosPayment('Cartão')" data-pay="Cartão" class="pay-btn touch-spring py-2.5 px-2 rounded-2xl border border-silver-300 bg-white text-slate-700 font-bold text-xs hover:bg-serenity-50 transition">
+                  💳 Cartão
+                </button>
+              </div>
+            </div>
+
+            <!-- Data e Observação Opcional -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Data da venda</label>
+                <input type="date" id="pos-sale-date" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-xs font-semibold">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nome da cliente (opcional)</label>
+                <input type="text" id="pos-client-note" placeholder="Ex: Ana / Instagram" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-xs">
+              </div>
+            </div>
+
+            <!-- Resumo Final & Botão Confirmar -->
+            <div class="bg-gradient-to-br from-serenity-800 to-serenity-900 text-white rounded-2xl p-4 space-y-1.5 border border-serenity-600">
+              <div class="flex justify-between text-xs text-serenity-200">
+                <span>Valor das peças:</span>
+                <span id="pos-subtotal-text">R$ 20,00</span>
+              </div>
+              <div class="flex justify-between text-xs text-amber-300">
+                <span>Desconto dado:</span>
+                <span id="pos-discount-text">- R$ 0,00</span>
+              </div>
+              <div class="flex justify-between items-center text-lg font-extrabold pt-2 border-t border-serenity-700">
+                <span>Total a Receber:</span>
+                <span id="pos-final-total-text" class="text-emerald-300 text-xl">R$ 20,00</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="confirmPosSale(event)" id="pos-confirm-btn" class="w-full btn-serenity ripple-effect touch-spring py-3.5 rounded-2xl text-sm sm:text-base font-extrabold shadow-md">
+              ✅ Confirmar Venda (R$ 20,00)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Últimas Vendas de Hoje (Conferência Rápida) -->
+      <div class="ml-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">📋 Vendas Registradas Hoje</h3>
+            <p class="text-xs text-slate-500">Se lançou alguma venda errada sem querer, basta tocar na lixeira para apagar</p>
+          </div>
+          <span id="today-sales-badge" class="px-3 py-1 rounded-full bg-serenity-100 text-serenity-900 border border-serenity-200 text-xs font-extrabold">0 vendas hoje</span>
+        </div>
+        <div id="today-sales-list" class="divide-y divide-slate-100">
+          <!-- Lista das vendas de hoje via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 2: 🛍️ CATÁLOGO & PREÇOS                                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-catalog" class="tab-content hidden space-y-5">
+
+      <!-- GUIA EXPLICATIVO DA ABA -->
+      <div class="guide-box rounded-3xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-white text-serenity-700 border border-serenity-300 flex items-center justify-center text-base shrink-0">💡</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-serenity-900">Como usar esta tela: Catálogo & Preços</h2>
+              <p class="text-xs text-slate-700 mt-0.5"><strong>Para que serve:</strong> Esta é a vitrine oficial da <strong>Maria Lelis Acessórios</strong> com todas as 10 joias, materiais, cores e valores.</p>
+            </div>
+          </div>
+          <button onclick="toggleGuideContent('guide-catalog')" class="text-[11px] font-bold text-serenity-700 hover:underline shrink-0 bg-white/85 px-2.5 py-1 rounded-full border border-serenity-200">
+            Ocultar/Ver passos
+          </button>
+        </div>
+        <div id="guide-catalog" class="mt-3 pt-3 border-t border-serenity-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-800">
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">1º Passo — Consultar ou Vender na Hora</strong>
+            Mostre os cartões e as cores para a cliente. Se ela gostar de uma joia, toque em <strong>"+ Vender Agora"</strong> para ir direto ao caixa.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">2º Passo — Enviar Catálogo no WhatsApp</strong>
+            Toque em <strong>"📲 Copiar Catálogo para WhatsApp"</strong> para copiar a lista completa formatada e colar na conversa.
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Ações do Catálogo -->
+      <div class="ml-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <input type="text" id="catalog-search" oninput="renderCatalogGrid()" placeholder="🔍 Buscar joia ou cor (ex: Coração, Rosa, Prata)..." class="w-full sm:w-72 px-3.5 py-2.5 rounded-2xl border border-silver-300 text-xs font-medium">
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copyCatalogWhatsApp()" class="ripple-effect px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+            📲 Copiar Catálogo para WhatsApp
+          </button>
+          <button onclick="switchTab('settings')" class="px-4 py-2.5 rounded-2xl bg-serenity-100 hover:bg-serenity-200 text-serenity-900 border border-serenity-300 text-xs font-bold transition">
+            + Cadastrar / Editar Joias
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade das 10 Joias do Catálogo -->
+      <div id="catalog-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 3: 📊 RESUMO & GRÁFICOS (DIÁRIO, SEMANAL, MENSAL, ANUAL)          -->
+    <!-- ===================================================================== -->
+    <section id="tab-summary" class="tab-content hidden space-y-5">
+
+      <!-- GUIA EXPLICATIVO DA ABA -->
+      <div class="guide-box rounded-3xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-white text-serenity-700 border border-serenity-300 flex items-center justify-center text-base shrink-0">💡</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-serenity-900">Como usar esta tela: Resumo & Gráficos</h2>
+              <p class="text-xs text-slate-700 mt-0.5"><strong>Para que serve:</strong> Aqui você vê quanto entrou de vendas, quanto deu de desconto, quanto gastou e quanto sobrou de lucro no caixa.</p>
+            </div>
+          </div>
+          <button onclick="toggleGuideContent('guide-summary')" class="text-[11px] font-bold text-serenity-700 hover:underline shrink-0 bg-white/85 px-2.5 py-1 rounded-full border border-serenity-200">
+            Ocultar/Ver passos
+          </button>
+        </div>
+        <div id="guide-summary" class="mt-3 pt-3 border-t border-serenity-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-800">
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">1º Passo — Escolha o tempo que quer ver</strong>
+            Toque nos botões abaixo para escolher entre <strong>Hoje (Diário)</strong>, <strong>Esta Semana</strong>, <strong>Este Mês</strong> ou <strong>Este Ano</strong>.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">2º Passo — Veja o lucro e cada joia</strong>
+            Confira quanto sobrou no caixa, analise os gráficos e veja a tabela separada de cada peça (Colar Coração, Anéis, Pulseiras...).
+          </div>
+        </div>
+      </div>
+
+      <!-- Seletor Simples de Período (Diário, Semanal, Mensal, Anual) -->
+      <div class="ml-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-serenity-600">Período Selecionado</span>
+          <h3 id="summary-period-title" class="text-base sm:text-lg font-extrabold text-slate-900">Este Mês</h3>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 bg-serenity-100 p-1.5 rounded-2xl border border-serenity-200">
+          <button onclick="setSummaryPeriod('today')" data-speriod="today" class="speriod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">Hoje (Diário)</button>
+          <button onclick="setSummaryPeriod('week')" data-speriod="week" class="speriod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">Esta Semana</button>
+          <button onclick="setSummaryPeriod('month')" data-speriod="month" class="speriod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">Este Mês</button>
+          <button onclick="setSummaryPeriod('year')" data-speriod="year" class="speriod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">Este Ano</button>
+          <button onclick="setSummaryPeriod('all')" data-speriod="all" class="speriod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">Tudo</button>
+        </div>
+      </div>
+
+      <!-- 4 Cartões com Contadores Animados -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="ml-card jewel-interactive rounded-3xl p-5">
+          <span class="text-xs font-bold text-slate-500">💎 Total Vendido (Líquido)</span>
+          <div id="sum-net" class="text-2xl font-extrabold text-serenity-700 mt-2">R$ 0,00</div>
+          <p id="sum-net-sub" class="text-xs text-slate-500 mt-1">0 peças vendidas</p>
+        </div>
+
+        <div class="ml-card jewel-interactive rounded-3xl p-5">
+          <span class="text-xs font-bold text-slate-500">🏷️ Descontos Dados</span>
+          <div id="sum-discounts" class="text-2xl font-extrabold text-amber-600 mt-2">R$ 0,00</div>
+          <p id="sum-discounts-sub" class="text-xs text-slate-500 mt-1">Valor abatido nas vendas</p>
+        </div>
+
+        <div class="ml-card jewel-interactive rounded-3xl p-5">
+          <span class="text-xs font-bold text-slate-500">💸 Gastos da Loja</span>
+          <div id="sum-expenses" class="text-2xl font-extrabold text-rose-600 mt-2">R$ 0,00</div>
+          <p id="sum-expenses-sub" class="text-xs text-slate-500 mt-1">0 gastos anotados</p>
+        </div>
+
+        <div class="ml-card jewel-interactive rounded-3xl p-5 bg-gradient-to-br from-white to-serenity-50">
+          <span class="text-xs font-bold text-slate-600">✅ Sobrou no Caixa (Lucro)</span>
+          <div id="sum-profit" class="text-2xl font-extrabold text-emerald-600 mt-2">R$ 0,00</div>
+          <p class="text-xs text-slate-500 mt-1">Vendas menos os gastos</p>
+        </div>
+      </div>
+
+      <!-- Comparativo Rápido: Dia x Semana x Mês x Ano -->
+      <div class="ml-card rounded-3xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">📅 Comparativo Rápido: Dia, Semana, Mês e Ano</h3>
+          <button onclick="copyClosingWhatsApp()" class="ripple-effect px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition w-fit">
+            📲 Copiar Fechamento para WhatsApp
+          </button>
+        </div>
+        <div id="horizons-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Gráficos Interativos: Vendas por Peça & Entradas vs Gastos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 ml-card rounded-3xl p-5 flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">Gráfico de Vendas por Peça</h3>
+            <p class="text-xs text-slate-500">Quais joias trazem mais retorno no período</p>
+          </div>
+          <div class="relative h-64 w-full flex items-center justify-center">
+            <canvas id="piecesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 ml-card rounded-3xl p-5 flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">Entradas x Gastos x Lucro</h3>
+            <p class="text-xs text-slate-500">Comparação visual do resultado financeiro</p>
+          </div>
+          <div class="relative h-64 w-full flex items-center justify-center">
+            <canvas id="cashflowChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela Detalhada Separada por Cada Peça -->
+      <div class="ml-card rounded-3xl p-5 space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">💍 Relatório Detalhado por Peça</h3>
+          <p class="text-xs text-slate-500">Veja exatamente quanto cada joia vendeu e gerou de desconto no período selecionado</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-serenity-200 bg-serenity-50 text-[11px] font-bold uppercase text-serenity-900">
+                <th class="py-2.5 px-3 rounded-tl-xl">Joia</th>
+                <th class="py-2.5 px-3 text-center">Qtd Vendida</th>
+                <th class="py-2.5 px-3 text-right">Valor Bruto</th>
+                <th class="py-2.5 px-3 text-right">Descontos</th>
+                <th class="py-2.5 px-3 text-right rounded-tr-xl">Total Vendido</th>
+              </tr>
+            </thead>
+            <tbody id="piece-breakdown-body" class="divide-y divide-slate-100 text-xs">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 4: 💸 GASTOS DA LOJA                                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-expenses" class="tab-content hidden space-y-5">
+
+      <!-- GUIA EXPLICATIVO DA ABA -->
+      <div class="guide-box rounded-3xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-white text-serenity-700 border border-serenity-300 flex items-center justify-center text-base shrink-0">💡</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-serenity-900">Como usar esta tela: Gastos da Loja</h2>
+              <p class="text-xs text-slate-700 mt-0.5"><strong>Para que serve:</strong> Aqui você anota todo dinheiro que saiu da loja (compra de peças, saquinhos, tags, frete, taxas, etc.) para calcular o lucro real.</p>
+            </div>
+          </div>
+          <button onclick="toggleGuideContent('guide-expenses')" class="text-[11px] font-bold text-serenity-700 hover:underline shrink-0 bg-white/85 px-2.5 py-1 rounded-full border border-serenity-200">
+            Ocultar/Ver passos
+          </button>
+        </div>
+        <div id="guide-expenses" class="mt-3 pt-3 border-t border-serenity-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-800">
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">1º Passo — O que você pagou?</strong>
+            Escreva o nome do gasto (exemplo: <em>"Compra de colares"</em> ou <em>"Saquinhos e tags"</em>).
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">2º Passo — Tipo e Valor</strong>
+            Escolha a categoria e digite quanto você pagou em Reais.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">3º Passo — Salvar Gasto</strong>
+            Toque em <strong>"Salvar Gasto"</strong>. O sistema já abate esse valor automaticamente no Resumo & Gráficos!
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulário de Novo Gasto -->
+        <div class="lg:col-span-5 ml-card rounded-3xl p-5 h-fit space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Anotar Novo Gasto da Loja</h3>
+
+          <form onsubmit="handleExpenseSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">O que você pagou? *</label>
+              <input type="text" id="exp-desc" required placeholder="Ex: Compra de peças no atacado / Embalagens" class="w-full px-3.5 py-2.5 rounded-2xl border border-silver-300 text-sm">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Gasto</label>
+                <select id="exp-category" class="w-full px-3 py-2.5 rounded-2xl border border-silver-300 text-xs font-semibold bg-white">
+                  <option value="Compra de Peças (Estoque)">Compra de Peças (Estoque)</option>
+                  <option value="Embalagens / Saquinhos / Tags">Embalagens / Saquinhos / Tags</option>
+                  <option value="Frete / Entrega">Frete / Entrega</option>
+                  <option value="Anúncios / Divulgação">Anúncios / Divulgação</option>
+                  <option value="Taxas de Cartão / Maquininha">Taxas de Cartão / Maquininha</option>
+                  <option value="Outros Gastos">Outros Gastos</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Valor Pago (R$) *</label>
+                <input type="number" id="exp-amount" required min="0.01" step="0.01" placeholder="0,00" class="w-full px-3 py-2.5 rounded-2xl border border-silver-300 text-sm font-extrabold text-rose-600">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Data do Gasto *</label>
+              <input type="date" id="exp-date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-silver-300 text-xs font-semibold">
+            </div>
+
+            <button type="submit" class="ripple-effect w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-2xl text-sm font-extrabold shadow-sm transition">
+              💸 Salvar Gasto
+            </button>
+          </form>
+        </div>
+
+        <!-- Lista de Gastos -->
+        <div class="lg:col-span-7 ml-card rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Gastos Anotados</h3>
+              <p class="text-xs text-slate-500">Total de gastos registrados: <strong id="expenses-total-label" class="text-rose-600">R$ 0,00</strong></p>
+            </div>
+          </div>
+
+          <div id="expenses-list-container" class="divide-y divide-slate-100">
+            <!-- Lista via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 5: ⚙️ AJUSTAR PAINEL                                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-settings" class="tab-content hidden space-y-5">
+
+      <!-- GUIA EXPLICATIVO DA ABA -->
+      <div class="guide-box rounded-3xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-white text-serenity-700 border border-serenity-300 flex items-center justify-center text-base shrink-0">💡</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-serenity-900">Como usar esta tela: Ajustar Painel</h2>
+              <p class="text-xs text-slate-700 mt-0.5"><strong>Para que serve:</strong> Aqui você personaliza as cores e estilo da <strong>Maria Lelis Acessórios</strong>, cadastra novas joias ou altera preços, e faz backup.</p>
+            </div>
+          </div>
+          <button onclick="toggleGuideContent('guide-settings')" class="text-[11px] font-bold text-serenity-700 hover:underline shrink-0 bg-white/85 px-2.5 py-1 rounded-full border border-serenity-200">
+            Ocultar/Ver passos
+          </button>
+        </div>
+        <div id="guide-settings" class="mt-3 pt-3 border-t border-serenity-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-800">
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">1º Passo — Cadastrar ou Editar Joia</strong>
+            Chegou novidade ou mudou algum valor? Adicione ou edite as peças do catálogo aqui embaixo.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">2º Passo — Mudar Cor & Estilo</strong>
+            Escolha a cor principal, a cor de destaque e o estilo dos cartões do painel.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 border border-serenity-200/70">
+            <strong class="text-serenity-800 block mb-0.5">3º Passo — Guardar Cópia (Backup)</strong>
+            Use <strong>"Exportar Backup JSON"</strong> para salvar uma cópia ou passar para outro celular.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Cadastrar Nova Peça / Editar Preços -->
+        <div class="lg:col-span-7 ml-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">🩵 Cadastrar Nova Joia no Catálogo</h3>
+
+          <form onsubmit="handleAddCatalogItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-serenity-50 p-4 rounded-2xl border border-serenity-200">
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nome da Joia *</label>
+              <input type="text" id="new-cat-name" required placeholder="Ex: Escapulário Inox" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-xs bg-white">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preço (R$) *</label>
+              <input type="number" id="new-cat-price" required min="0" step="0.01" placeholder="25.00" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-xs bg-white font-bold">
+            </div>
+            <div class="sm:col-span-3 flex items-end">
+              <button type="submit" class="w-full btn-serenity py-2 rounded-xl text-xs font-bold">+ Adicionar</button>
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Material</label>
+              <input type="text" id="new-cat-material" value="Aço inoxidável 316L" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-xs bg-white">
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cores / Opções (separadas por vírgula)</label>
+              <input type="text" id="new-cat-variants" placeholder="Ex: Dourado, Prata (ou deixe vazio)" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-xs bg-white">
+            </div>
+          </form>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Joias Atuais no Catálogo (altere o preço direto se precisar)</h4>
+            <div id="settings-catalog-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto pr-1">
+              <!-- Lista editável via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Aparência & Backup -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="ml-card rounded-3xl p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">✦ Personalizar Cor & Estilo</h3>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nome da Loja no Topo</label>
+              <input type="text" id="cfg-store-name" oninput="saveStoreIdentity()" class="w-full px-3 py-2 rounded-xl border border-silver-300 text-sm font-semibold">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">Paleta de Cores do Painel</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setAccentTheme('serenity')" class="p-2.5 rounded-2xl border border-serenity-300 bg-serenity-50 flex items-center gap-2 text-xs font-bold text-serenity-900 hover:scale-[1.02] transition">
+                  <span class="w-4 h-4 rounded-full bg-[#A9C8EB] border border-white"></span> Azul Serenity 🩵
+                </button>
+                <button type="button" onclick="setAccentTheme('pearl')" class="p-2.5 rounded-2xl border border-silver-300 bg-white flex items-center gap-2 text-xs font-semibold text-slate-700 hover:scale-[1.02] transition">
+                  <span class="w-4 h-4 rounded-full bg-slate-400"></span> Prata Perolado
+                </button>
+                <button type="button" onclick="setAccentTheme('rose')" class="p-2.5 rounded-2xl border border-silver-300 bg-white flex items-center gap-2 text-xs font-semibold text-slate-700 hover:scale-[1.02] transition">
+                  <span class="w-4 h-4 rounded-full bg-rose-400"></span> Rosé Delicado
+                </button>
+                <button type="button" onclick="setAccentTheme('dark')" class="p-2.5 rounded-2xl border border-silver-300 bg-white flex items-center gap-2 text-xs font-semibold text-slate-700 hover:scale-[1.02] transition">
+                  <span class="w-4 h-4 rounded-full bg-slate-900"></span> Modo Escuro
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Cor Principal Personalizada</label>
+                <input type="color" id="cfg-custom-main" value="#7FA9D9" onchange="applyCustomColors()" class="w-full h-9 rounded-xl border border-silver-300 cursor-pointer p-0.5">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Cor de Destaque Personalizada</label>
+                <input type="color" id="cfg-custom-deep" value="#5D8CC4" onchange="applyCustomColors()" class="w-full h-9 rounded-xl border border-silver-300 cursor-pointer p-0.5">
+              </div>
+            </div>
+          </div>
+
+          <div class="ml-card rounded-3xl p-5 space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">💾 Backup & Dados</h3>
+            <p class="text-xs text-slate-500">Seus dados ficam salvos automaticamente neste aparelho. Exporte uma cópia para segurança ou para transferir entre celular e computador.</p>
+            <div class="flex flex-col gap-2 pt-1">
+              <button onclick="exportBackupJSON()" class="w-full btn-serenity py-2.5 rounded-2xl text-xs font-bold">
+                📥 Exportar Backup JSON
+              </button>
+              <label class="w-full py-2.5 rounded-2xl border border-silver-300 hover:bg-serenity-50 text-slate-700 text-xs font-bold text-center cursor-pointer transition">
+                📤 Importar Backup JSON
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+              </label>
+              <button onclick="promptClearDemoData()" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                🗑️ Limpar Dados de Exemplo / Zerar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pílula Flutuante da Sacola no Celular (< 768px) — Posicionada em bottom-16 acima da barra do Tiiny Host -->
+  <div id="mobile-bag-fab" class="md:hidden fixed bottom-16 inset-x-4 z-40 transition-all duration-300">
+    <button type="button" onclick="scrollToMobileBag()" id="mobile-bag-fab-btn" class="w-full btn-serenity ripple-effect touch-spring py-3 px-4 rounded-2xl shadow-xl flex items-center justify-between text-xs font-extrabold">
+      <span class="flex items-center gap-2">
+        <span class="text-base">🛍️</span>
+        <span id="mobile-fab-count">1 peça na sacola</span>
+      </span>
+      <span class="flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-xl">
+        <span id="mobile-fab-total">R$ 20,00</span>
+        <span>↓</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="bg-white/90 border-t border-silver-300 py-4 px-4 text-center mt-8 mb-14 md:mb-0">
+    <div class="flex items-center justify-center gap-2 text-serenity-700 text-xs font-semibold">
+      <span>✦</span>
+      <span class="font-script text-xl text-serenity-800">Maria Lelis</span>
+      <span class="brand-tracked text-[10px] uppercase">ACESSÓRIOS</span>
+      <span>✦</span>
+    </div>
+    <p class="text-[11px] text-slate-400 mt-0.5">Salvamento automático ativo neste aparelho</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Gera ícone PNG 512x512 para o atalho da tela inicial do celular (substitui o raio roxo)
+    (function buildHomescreenIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#CBE0F7');
+        grad.addColorStop(0.55, '#A9C8EB');
+        grad.addColorStop(1, '#7FA9D9');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(256, 256, 194, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Laço superior
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(222, 114, 28, 16, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(290, 114, 28, 16, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(256, 116, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowColor = 'rgba(46, 80, 123, 0.32)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.font = 'italic bold 82px Georgia, serif';
+        ctx.fillText('Maria', 256, 248);
+        ctx.font = 'italic bold 74px Georgia, serif';
+        ctx.fillText('Lelis', 256, 322);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Pérola inferior
+        ctx.beginPath();
+        ctx.arc(256, 386, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pngData = canvas.toDataURL('image/png');
+        const fav = document.getElementById('app-favicon');
+        const apple = document.getElementById('app-touch-icon');
+        if (fav) { fav.type = 'image/png'; fav.href = pngData; }
+        if (apple) { apple.href = pngData; }
+
+        const manifestObj = {
+          name: 'Maria Lelis Acessórios',
+          short_name: 'Maria Lelis',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#7FA9D9',
+          theme_color: '#7FA9D9',
+          icons: [{ src: pngData, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+        };
+        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        const mEl = document.getElementById('app-manifest');
+        if (mEl) mEl.href = URL.createObjectURL(mBlob);
+      } catch (e) {}
+    })();
+
+    const STORAGE_KEY = 'maria_lelis_interativo_v3';
+
+    const THEMES = {
+      serenity: { main: '#7FA9D9', pastel: '#A9C8EB', deep: '#5D8CC4', soft: '#EBF3FC', bg: '#F6FAFF', dark: false },
+      pearl:    { main: '#7C8B9E', pastel: '#9AA8BA', deep: '#5C6B7E', soft: '#F1F5F9', bg: '#F8FAFC', dark: false },
+      rose:     { main: '#D4849A', pastel: '#E5A3B5', deep: '#B8657C', soft: '#FDF2F5', bg: '#FFF8FA', dark: false },
+      dark:     { main: '#7FA9D9', pastel: '#A9C8EB', deep: '#5D8CC4', soft: '#1E314D', bg: '#0D1623', dark: true }
+    };
+
+    const OFFICIAL_CATALOG = [
+      { id: 'cat-1', name: 'Colar Coração', price: 20.00, material: 'Aço inox - Não escurece, não descasca, não desbota', variants: ['Rosa', 'Azul', 'Pêssego', 'Verde', 'Preta', 'Turquesa', 'Vermelha', 'Pink', 'Azul escuro', 'Azul clarinho', 'Transparente', 'Amarelinha'] },
+      { id: 'cat-2', name: 'Pulseira Feminina', price: 15.00, material: 'Aço inoxidável 316L', variants: ['Dourada corrente', 'Prateada com pedrinhas'] },
+      { id: 'cat-3', name: 'Pulseira Florzinha', price: 15.00, material: 'Aço inox - Não escurece, não descasca, não desbota', variants: ['Padrão'] },
+      { id: 'cat-4', name: 'Pulseira Masculina', price: 15.00, material: 'Aço inoxidável 316L', variants: ['Dourada corrente', 'Prateada'] },
+      { id: 'cat-5', name: 'Tornozeleira Coração', price: 25.00, material: 'Aço inox - Não escurece, não descasca, não desbota', variants: ['Padrão'] },
+      { id: 'cat-6', name: 'Tornozeleira Florzinha', price: 25.00, material: 'Aço inoxidável 316L', variants: ['Padrão'] },
+      { id: 'cat-7', name: 'Cordão Masculino', price: 25.00, material: 'Aço inoxidável 316L', variants: ['Padrão'] },
+      { id: 'cat-8', name: 'Brinco Feminino', price: 15.00, material: 'Aço inoxidável 316L', variants: ['Padrão'] },
+      { id: 'cat-9', name: 'Brinco Masculino', price: 15.00, material: 'Aço inoxidável 316L', variants: ['Padrão'] },
+      { id: 'cat-10', name: 'Anéis', price: 12.00, material: 'Aço inoxidável 316L', variants: ['Prata', 'Dourado'] }
+    ];
+
+    const COLOR_DOTS = {
+      'Rosa': '#f472b6', 'Azul': '#3b82f6', 'Pêssego': '#fdba74', 'Verde': '#22c55e',
+      'Preta': '#1e293b', 'Turquesa': '#06b6d4', 'Vermelha': '#ef4444', 'Pink': '#ec4899',
+      'Azul escuro': '#1e3a8a', 'Azul clarinho': '#93c5fd', 'Transparente': '#f1f5f9', 'Amarelinha': '#facc15',
+      'Dourada corrente': '#d97706', 'Dourado': '#d97706',
+      'Prateada com pedrinhas': '#94a3b8', 'Prateada': '#94a3b8', 'Prata': '#94a3b8'
+    };
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    function getRelativeDateISO(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d - offset).toISOString().split('T')[0];
+    }
+
+    function createInitialState() {
+      return {
+        isDemo: false,
+        settings: {
+          storeName: 'Maria Lelis',
+          theme: 'serenity',
+          customMain: null,
+          customDeep: null,
+          guidesOpen: true
+        },
+        catalog: JSON.parse(JSON.stringify(OFFICIAL_CATALOG)),
+        sales: [],
+        expenses: []
+      };
+    }
+
+    let appState = loadState();
+    let currentTabIndex = 0;
+    let posSelectedProductId = appState.catalog[0]?.id || 'cat-1';
+    let posSelectedVariant = appState.catalog[0]?.variants?.[0] || 'Padrão';
+    let posQty = 1;
+    let posBag = [];
+    let posDiscountMode = 'BRL';
+    let posPayment = 'Pix';
+    let summaryPeriod = 'month';
+    let piecesChartInstance = null;
+    let cashflowChartInstance = null;
+    let lastReceiptText = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.catalog)) return parsed;
+        }
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Erro ao salvar no navegador.', 'error');
+      }
+    }
+
+    function formatBRL(val) {
+      return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ==================== EFEITOS INTERATIVOS (RIPPLE, CONTADOR, PARTICULAS) ====================
+    function animateCounter(el, targetVal) {
+      if (!el) return;
+      const end = Number(targetVal) || 0;
+      const duration = 420;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = formatBRL(end * eased);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = formatBRL(end);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function launchSparkles(originEl) {
+      const rect = originEl
+        ? originEl.getBoundingClientRect()
+        : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const symbols = ['🩵', '✦', '✨', '🤍', '💎'];
+
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = 'sparkle-particle';
+        p.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 70 + Math.random() * 110;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 260}deg`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1550);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ripple-effect');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const circle = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      circle.style.width = circle.style.height = `${size}px`;
+      circle.style.left = `${e.clientX - rect.left - size / 2}px`;
+      circle.style.top = `${e.clientY - rect.top - size / 2}px`;
+      circle.className = 'ripple-circle';
+      btn.appendChild(circle);
+      setTimeout(() => circle.remove(), 580);
+    });
+
+    document.addEventListener('touchstart', (e) => {
+      const target = e.target.closest('.jewel-interactive, .touch-spring, .btn-serenity');
+      if (target) target.classList.add('touch-pressed');
+    }, { passive: true });
+
+    ['touchend', 'touchcancel'].forEach(evtName => {
+      document.addEventListener(evtName, () => {
+        document.querySelectorAll('.touch-pressed').forEach(el => el.classList.remove('touch-pressed'));
+      }, { passive: true });
+    });
+
+    // Gestos de Swipe
+    const TAB_ORDER = ['sell', 'catalog', 'summary', 'expenses', 'settings'];
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isHorizontalSwipe = false;
+
+    const swipeArea = document.getElementById('swipe-main-area');
+    if (swipeArea) {
+      swipeArea.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.overflow-x-auto') || e.target.closest('input') || e.target.closest('select')) {
+          touchStartX = 0;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isHorizontalSwipe = false;
+        swipeArea.style.transition = 'none';
+      }, { passive: true });
+
+      swipeArea.addEventListener('touchmove', (e) => {
+        if (!touchStartX) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+
+        if (!isHorizontalSwipe && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          isHorizontalSwipe = true;
+        }
+
+        if (isHorizontalSwipe) {
+          const atEdge = (currentTabIndex === 0 && dx > 0) || (currentTabIndex === TAB_ORDER.length - 1 && dx < 0);
+          const dampedDx = atEdge ? dx * 0.16 : Math.max(-55, Math.min(55, dx * 0.35));
+          swipeArea.style.transform = `translateX(${dampedDx}px)`;
+        }
+      }, { passive: true });
+
+      swipeArea.addEventListener('touchend', (e) => {
+        swipeArea.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        swipeArea.style.transform = 'translateX(0px)';
+
+        if (!touchStartX || !isHorizontalSwipe) {
+          touchStartX = 0;
+          return;
+        }
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = 0;
+        isHorizontalSwipe = false;
+
+        if (dx < -55 && currentTabIndex < TAB_ORDER.length - 1) {
+          switchTab(TAB_ORDER[currentTabIndex + 1]);
+        } else if (dx > 55 && currentTabIndex > 0) {
+          switchTab(TAB_ORDER[currentTabIndex - 1]);
+        }
+      }, { passive: true });
+    }
+
+    function scrollToMobileBag() {
+      const bagCard = document.getElementById('pos-bag-card');
+      if (bagCard) {
+        bagCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        bagCard.classList.remove('bag-pulse');
+        void bagCard.offsetWidth;
+        bagCard.classList.add('bag-pulse');
+      }
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-serenity-800 border border-serenity-400' : 'bg-emerald-600';
+      toast.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel');
+      const okBtn = document.getElementById('confirm-ok');
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => { cleanup(); onConfirm(); };
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById('celebration-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyLastReceiptWhatsApp() {
+      if (!lastReceiptText) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastReceiptText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📲 Comprovante copiado! Cole no WhatsApp da cliente.');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function promptClearDemoData() {
+      openConfirmModal(
+        'Limpar vendas e gastos de exemplo?',
+        'Todas as vendas e gastos de teste serão apagados para você começar o controle real da Maria Lelis Acessórios. As 10 joias do catálogo continuam salvas!',
+        () => {
+          appState.sales = [];
+          appState.expenses = [];
+          appState.isDemo = false;
+          saveState();
+          renderAll();
+          showToast('Tudo limpo! Pronto para anotar suas vendas reais.', 'info');
+        }
+      );
+    }
+
+    // ==================== NAVEGAÇÃO COM PÍLULA DESLIZANTE & TRANSIÇÃO DIRECIONAL ====================
+    function positionSlidingPill(activeBtn) {
+      const pill = document.getElementById('nav-sliding-pill');
+      const nav = document.getElementById('main-nav');
+      if (!pill || !activeBtn) return;
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+
+      if (nav) {
+        const targetScroll = activeBtn.offsetLeft - (nav.clientWidth / 2) + (activeBtn.offsetWidth / 2);
+        nav.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+      }
+    }
+
+    function updateMobileDots(idx) {
+      const dotsContainer = document.getElementById('mobile-step-dots');
+      if (!dotsContainer) return;
+      const dots = dotsContainer.querySelectorAll('span');
+      dots.forEach((dot, i) => {
+        if (i === idx) {
+          dot.className = 'w-4 h-1.5 rounded-full bg-serenity-600 transition-all duration-300';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-serenity-300 transition-all duration-300';
+        }
+      });
+    }
+
+    function switchTab(tabName) {
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      const nextIdx = targetBtn ? Number(targetBtn.dataset.idx) : 0;
+      const animClass = nextIdx >= currentTabIndex ? 'slide-from-right' : 'slide-from-left';
+      currentTabIndex = nextIdx;
+      updateMobileDots(nextIdx);
+
+      const mobileFab = document.getElementById('mobile-bag-fab');
+      if (mobileFab) {
+        if (tabName === 'sell') {
+          mobileFab.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-12');
+        } else {
+          mobileFab.classList.add('opacity-0', 'pointer-events-none', 'translate-y-12');
+        }
+      }
+
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('slide-from-right', 'slide-from-left');
+      });
+
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      targetPanel.classList.remove('hidden');
+      void targetPanel.offsetWidth;
+      targetPanel.classList.add(animClass);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('active-tab');
+          btn.classList.remove('border-silver-300/70', 'text-slate-700');
+          positionSlidingPill(btn);
+        } else {
+          btn.classList.remove('active-tab');
+          btn.classList.add('border-silver-300/70', 'text-slate-700');
+        }
+      });
+
+      if (tabName === 'summary') renderSummaryTab();
+      if (tabName === 'catalog') renderCatalogGrid();
+    }
+
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector('.tab-btn.active-tab');
+      if (activeBtn) positionSlidingPill(activeBtn);
+    });
+
+    function toggleGuideContent(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleAllGuides() {
+      appState.settings.guidesOpen = !appState.settings.guidesOpen;
+      saveState();
+      document.querySelectorAll('.guide-box').forEach(box => {
+        box.style.display = appState.settings.guidesOpen ? '' : 'none';
+      });
+      showToast(appState.settings.guidesOpen ? 'Dicas de ajuda ativadas!' : 'Dicas ocultadas. Toque em "💡 Dicas" no topo para ver de novo.', 'info');
+    }
+
+    function applyTheme() {
+      const t = THEMES[appState.settings.theme] || THEMES.serenity;
+      const mainColor = appState.settings.customMain || t.main;
+      const deepColor = appState.settings.customDeep || t.deep;
+
+      document.documentElement.style.setProperty('--serenity-main', mainColor);
+      document.documentElement.style.setProperty('--serenity-pastel', t.pastel);
+      document.documentElement.style.setProperty('--serenity-deep', deepColor);
+      document.documentElement.style.setProperty('--serenity-soft', t.soft);
+      document.documentElement.style.setProperty('--serenity-bg', t.bg);
+
+      if (t.dark) {
+        document.body.classList.add('dark-theme');
+        document.getElementById('theme-toggle-btn').textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark-theme');
+        document.getElementById('theme-toggle-btn').textContent = '🌙';
+      }
+
+      document.getElementById('header-store-name').textContent = appState.settings.storeName || 'Maria Lelis';
+      document.getElementById('demo-banner').style.display = appState.isDemo ? '' : 'none';
+      document.querySelectorAll('.guide-box').forEach(box => {
+        box.style.display = appState.settings.guidesOpen !== false ? '' : 'none';
+      });
+    }
+
+    function toggleDarkMode() {
+      appState.settings.theme = appState.settings.theme === 'dark' ? 'serenity' : 'dark';
+      appState.settings.customMain = null;
+      appState.settings.customDeep = null;
+      saveState();
+      applyTheme();
+    }
+
+    function setAccentTheme(themeKey) {
+      appState.settings.theme = themeKey;
+      appState.settings.customMain = null;
+      appState.settings.customDeep = null;
+      saveState();
+      applyTheme();
+      showToast('Cor do painel atualizada!');
+    }
+
+    function applyCustomColors() {
+      appState.settings.customMain = document.getElementById('cfg-custom-main').value;
+      appState.settings.customDeep = document.getElementById('cfg-custom-deep').value;
+      saveState();
+      applyTheme();
+      showToast('Cores personalizadas aplicadas!');
+    }
+
+    // ==================== ABA 1: VENDA PRESENCIAL (CAIXA RÁPIDO) ====================
+    function renderPosProducts() {
+      const grid = document.getElementById('pos-products-grid');
+      if (!appState.catalog.some(c => c.id === posSelectedProductId) && appState.catalog.length > 0) {
+        posSelectedProductId = appState.catalog[0].id;
+      }
+
+      grid.innerHTML = appState.catalog.map(item => {
+        const isSelected = item.id === posSelectedProductId;
+        return `
+          <button type="button" onclick="selectPosProduct('${item.id}')"
+            class="jewel-interactive text-left p-3 rounded-2xl border flex flex-col justify-between min-h-[76px] ${isSelected
+              ? 'border-2 border-serenity-600 bg-serenity-100/95 shadow-xs'
+              : 'border-silver-300 bg-white hover:bg-serenity-50'}">
+            <span class="text-xs font-extrabold text-slate-900 leading-tight">${escapeHTML(item.name)}</span>
+            <span class="text-xs font-extrabold text-serenity-700 mt-1.5">${formatBRL(item.price)}</span>
+          </button>
+        `;
+      }).join('');
+
+      renderPosSelectedDetails();
+    }
+
+    function selectPosProduct(itemId, forcedVariant = null) {
+      posSelectedProductId = itemId;
+      const item = appState.catalog.find(c => c.id === itemId);
+      if (item) {
+        const variants = item.variants && item.variants.length ? item.variants : ['Padrão'];
+        posSelectedVariant = (forcedVariant && variants.includes(forcedVariant)) ? forcedVariant : variants[0];
+        const priceInput = document.getElementById('pos-unit-price');
+        if (priceInput) priceInput.value = Number(item.price).toFixed(2);
+        posQty = 1;
+        document.getElementById('pos-qty-display').textContent = '1';
+      }
+      renderPosProducts();
+      updatePosTotals();
+    }
+
+    function renderPosSelectedDetails() {
+      const item = appState.catalog.find(c => c.id === posSelectedProductId);
+      if (!item) return;
+
+      document.getElementById('pos-selected-title').textContent = `${item.name} — ${formatBRL(item.price)}`;
+      const variants = item.variants && item.variants.length ? item.variants : ['Padrão'];
+      const wrapper = document.getElementById('pos-variants-wrapper');
+      const list = document.getElementById('pos-variants-list');
+
+      if (variants.length === 1 && variants[0] === 'Padrão') {
+        wrapper.classList.add('hidden');
+      } else {
+        wrapper.classList.remove('hidden');
+        list.innerHTML = variants.map(v => {
+          const active = v === posSelectedVariant;
+          const dot = COLOR_DOTS[v];
+          const dotHTML = dot ? `<span class="w-3 h-3 rounded-full border border-slate-300 shrink-0" style="background-color:${dot}"></span>` : '';
+          return `
+            <button type="button" onclick="selectPosVariant('${escapeHTML(v).replace(/'/g, "\\'")}')"
+              class="touch-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition ${active
+                ? 'border-serenity-600 bg-serenity-100 text-serenity-900 scale-105 shadow-2xs'
+                : 'border-silver-300 bg-white text-slate-600 hover:bg-serenity-50'}">
+              ${dotHTML}
+              <span>${escapeHTML(v)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectPosVariant(variantName) {
+      posSelectedVariant = variantName;
+      renderPosSelectedDetails();
+      updatePosTotals();
+    }
+
+    function changePosQty(delta) {
+      posQty = Math.max(1, posQty + delta);
+      document.getElementById('pos-qty-display').textContent = String(posQty);
+      updatePosTotals();
+    }
+
+    function addPosItemToBag() {
+      const item = appState.catalog.find(c => c.id === posSelectedProductId);
+      if (!item) return;
+      const unitPrice = Math.max(0, Number(document.getElementById('pos-unit-price').value) || 0);
+
+      posBag.push({
+        category: item.name,
+        variant: posSelectedVariant || 'Padrão',
+        qty: posQty,
+        unitPrice
+      });
+
+      posQty = 1;
+      document.getElementById('pos-qty-display').textContent = '1';
+      updatePosTotals();
+
+      const bagCard = document.getElementById('pos-bag-card');
+      bagCard.classList.remove('bag-pulse');
+      void bagCard.offsetWidth;
+      bagCard.classList.add('bag-pulse');
+
+      const fabBtn = document.getElementById('mobile-bag-fab-btn');
+      if (fabBtn) {
+        fabBtn.classList.remove('fab-bounce');
+        void fabBtn.offsetWidth;
+        fabBtn.classList.add('fab-bounce');
+      }
+
+      showToast(`🛍️ ${item.name} adicionado na sacola!`, 'info');
+    }
+
+    function removePosBagItem(index) {
+      posBag.splice(index, 1);
+      updatePosTotals();
+    }
+
+    function clearPosBag() {
+      posBag = [];
+      updatePosTotals();
+    }
+
+    function setPosDiscountMode(mode) {
+      posDiscountMode = mode;
+      const btnBrl = document.getElementById('pos-disc-brl');
+      const btnPct = document.getElementById('pos-disc-pct');
+      if (mode === 'BRL') {
+        btnBrl.className = 'px-2.5 py-1 rounded-lg font-bold bg-amber-600 text-white transition';
+        btnPct.className = 'px-2.5 py-1 rounded-lg font-bold text-slate-600 transition';
+      } else {
+        btnPct.className = 'px-2.5 py-1 rounded-lg font-bold bg-amber-600 text-white transition';
+        btnBrl.className = 'px-2.5 py-1 rounded-lg font-bold text-slate-600 transition';
+      }
+      updatePosTotals();
+    }
+
+    function selectPosPayment(payMethod) {
+      posPayment = payMethod;
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        if (btn.dataset.pay === payMethod) {
+          btn.className = 'pay-btn py-2.5 px-2 rounded-2xl border-2 border-serenity-600 bg-serenity-100 text-serenity-900 font-extrabold text-xs transition scale-[1.02]';
+        } else {
+          btn.className = 'pay-btn py-2.5 px-2 rounded-2xl border border-silver-300 bg-white text-slate-700 font-bold text-xs hover:bg-serenity-50 transition';
+        }
+      });
+    }
+
+    function updatePosTotals() {
+      const currentItem = appState.catalog.find(c => c.id === posSelectedProductId);
+      const currentUnit = Math.max(0, Number(document.getElementById('pos-unit-price').value) || 0);
+      const bagContainer = document.getElementById('pos-bag-items');
+      const clearBtn = document.getElementById('clear-bag-btn');
+
+      let itemsToSell = [];
+      if (posBag.length > 0) {
+        itemsToSell = [...posBag];
+        clearBtn.classList.remove('hidden');
+        bagContainer.innerHTML = posBag.map((it, idx) => `
+          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-serenity-200">
+            <div>
+              <strong class="text-slate-900">${it.qty}x ${escapeHTML(it.category)}</strong>
+              ${it.variant !== 'Padrão' ? `<span class="text-serenity-700 font-semibold"> (${escapeHTML(it.variant)})</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">${formatBRL(it.qty * it.unitPrice)}</span>
+              <button type="button" onclick="removePosBagItem(${idx})" class="text-rose-600 font-extrabold px-1">✕</button>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        clearBtn.classList.add('hidden');
+        if (currentItem) {
+          itemsToSell = [{ category: currentItem.name, variant: posSelectedVariant || 'Padrão', qty: posQty, unitPrice: currentUnit }];
+          bagContainer.innerHTML = `
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-serenity-200">
+              <div>
+                <strong class="text-slate-900">${posQty}x ${escapeHTML(currentItem.name)}</strong>
+                ${posSelectedVariant && posSelectedVariant !== 'Padrão' ? `<span class="text-serenity-700 font-semibold"> (${escapeHTML(posSelectedVariant)})</span>` : ''}
+              </div>
+              <span class="font-extrabold text-slate-800">${formatBRL(posQty * currentUnit)}</span>
+            </div>
+          `;
+        }
+      }
+
+      const totalPieces = itemsToSell.reduce((acc, it) => acc + it.qty, 0);
+      document.getElementById('bag-count-pill').textContent = `${totalPieces} ${totalPieces === 1 ? 'peça' : 'peças'}`;
+
+      const subtotal = itemsToSell.reduce((acc, it) => acc + (it.qty * it.unitPrice), 0);
+      const rawDisc = Math.max(0, Number(document.getElementById('pos-discount-val').value) || 0);
+      let discBrl = posDiscountMode === 'BRL' ? rawDisc : (subtotal * rawDisc) / 100;
+      if (discBrl > subtotal) discBrl = subtotal;
+      const finalTotal = subtotal - discBrl;
+
+      document.getElementById('pos-discount-summary').textContent = `- ${formatBRL(discBrl)}`;
+      document.getElementById('pos-subtotal-text').textContent = formatBRL(subtotal);
+      document.getElementById('pos-discount-text').textContent = `- ${formatBRL(discBrl)}`;
+      document.getElementById('pos-final-total-text').textContent = formatBRL(finalTotal);
+      document.getElementById('pos-confirm-btn').textContent = `✅ Confirmar Venda (${formatBRL(finalTotal)})`;
+
+      const fabCount = document.getElementById('mobile-fab-count');
+      const fabTotal = document.getElementById('mobile-fab-total');
+      if (fabCount) fabCount.textContent = `${totalPieces} ${totalPieces === 1 ? 'peça' : 'peças'} na sacola`;
+      if (fabTotal) fabTotal.textContent = formatBRL(finalTotal);
+
+      return { itemsToSell, subtotal, discBrl, finalTotal };
+    }
+
+    function confirmPosSale(evt) {
+      const { itemsToSell, subtotal, discBrl, finalTotal } = updatePosTotals();
+      if (!itemsToSell.length) return;
+
+      const saleDate = document.getElementById('pos-sale-date').value || getTodayISO();
+      const note = document.getElementById('pos-client-note').value.trim();
+
+      itemsToSell.forEach((it, idx) => {
+        const itemGross = it.qty * it.unitPrice;
+        const itemDisc = subtotal > 0 ? (itemGross / subtotal) * discBrl : 0;
+        const itemNet = itemGross - itemDisc;
+
+        appState.sales.unshift({
+          id: `s-${Date.now()}-${idx}`,
+          date: saleDate,
+          category: it.category,
+          variant: it.variant,
+          qty: it.qty,
+          unitPrice: it.unitPrice,
+          grossTotal: Number(itemGross.toFixed(2)),
+          discountAmount: Number(itemDisc.toFixed(2)),
+          netTotal: Number(itemNet.toFixed(2)),
+          payment: posPayment,
+          note
+        });
+      });
+
+      let receipt = `🩵 *${(appState.settings.storeName || 'Maria Lelis').toUpperCase()} ACESSÓRIOS* 🩵\n`;
+      receipt += `✨ _Comprovante do seu pedido (${formatDateBR(saleDate)})_\n\n`;
+      itemsToSell.forEach(it => {
+        const vLabel = it.variant && it.variant !== 'Padrão' ? ` (${it.variant})` : '';
+        receipt += `• ${it.qty}x ${it.category}${vLabel} — ${formatBRL(it.qty * it.unitPrice)}\n`;
+      });
+      if (discBrl > 0) receipt += `\n🏷️ Desconto especial: -${formatBRL(discBrl)}`;
+      receipt += `\n💎 *Total Pago (${posPayment}): ${formatBRL(finalTotal)}*\n\nObrigada pela preferência! 🤍`;
+      lastReceiptText = receipt;
+
+      saveState();
+      launchSparkles(evt ? evt.currentTarget : document.getElementById('pos-confirm-btn'));
+
+      document.getElementById('celebration-details').textContent = `${itemsToSell.length} ${itemsToSell.length === 1 ? 'item' : 'itens'} • Pago via ${posPayment}`;
+      document.getElementById('celebration-amount').textContent = formatBRL(finalTotal);
+      const celModal = document.getElementById('celebration-modal');
+      celModal.classList.remove('hidden');
+      celModal.classList.add('flex');
+
+      posBag = [];
+      posQty = 1;
+      document.getElementById('pos-qty-display').textContent = '1';
+      document.getElementById('pos-discount-val').value = '0';
+      document.getElementById('pos-client-note').value = '';
+      updatePosTotals();
+      renderTodaySales();
+      updateHeaderTodayTotal();
+    }
+
+    function deleteSaleById(id) {
+      openConfirmModal('Apagar esta venda?', 'Tem certeza que deseja excluir esta venda lançada?', () => {
+        appState.sales = appState.sales.filter(s => s.id !== id);
+        saveState();
+        renderAll();
+        showToast('Venda apagada.', 'info');
+      });
+    }
+
+    function renderTodaySales() {
+      const today = getTodayISO();
+      const todaySales = appState.sales.filter(s => s.date === today);
+      document.getElementById('today-sales-badge').textContent = `${todaySales.length} ${todaySales.length === 1 ? 'venda hoje' : 'vendas hoje'}`;
+
+      const list = document.getElementById('today-sales-list');
+      if (todaySales.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Nenhuma venda registrada hoje ainda. Escolha uma joia acima para começar!</p>`;
+        return;
+      }
+
+      list.innerHTML = todaySales.map(s => `
+        <div class="py-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-slate-900">
+              ${s.qty}x ${escapeHTML(s.category)}
+              ${s.variant && s.variant !== 'Padrão' ? `<span class="text-serenity-700">(${escapeHTML(s.variant)})</span>` : ''}
+            </div>
+            <div class="text-slate-500 mt-0.5">
+              Pago no <strong>${escapeHTML(s.payment)}</strong>
+              ${s.discountAmount > 0 ? ` • Desconto de ${formatBRL(s.discountAmount)}` : ''}
+              ${s.note ? ` • ${escapeHTML(s.note)}` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-sm font-extrabold text-emerald-600">${formatBRL(s.netTotal)}</span>
+            <button type="button" onclick="deleteSaleById('${s.id}')" title="Apagar venda" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateHeaderTodayTotal() {
+      const today = getTodayISO();
+      const totalToday = appState.sales
+        .filter(s => s.date === today)
+        .reduce((acc, s) => acc + (Number(s.netTotal) || 0), 0);
+      document.getElementById('header-today-total').textContent = formatBRL(totalToday);
+    }
+
+    // ==================== ABA 2: CATÁLOGO & PREÇOS ====================
+    function renderCatalogGrid() {
+      const search = (document.getElementById('catalog-search').value || '').toLowerCase();
+      const grid = document.getElementById('catalog-cards-grid');
+
+      const filtered = appState.catalog.filter(item => {
+        if (!search) return true;
+        return `${item.name} ${item.material} ${(item.variants || []).join(' ')}`.toLowerCase().includes(search);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full ml-card rounded-3xl p-8 text-center text-xs text-slate-400">Nenhuma joia encontrada para "${escapeHTML(search)}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const variants = item.variants && item.variants.length ? item.variants : ['Padrão'];
+        const variantsHTML = (variants.length === 1 && variants[0] === 'Padrão')
+          ? `<span class="text-[11px] text-slate-400">Modelo único</span>`
+          : `<div class="flex flex-wrap gap-1.5 mt-1">${variants.map(v => {
+              const dot = COLOR_DOTS[v];
+              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-serenity-50 border border-serenity-200 text-[11px] font-medium text-slate-700">
+                ${dot ? `<span class="w-2 h-2 rounded-full border border-slate-300" style="background-color:${dot}"></span>` : ''}
+                ${escapeHTML(v)}
+              </span>`;
+            }).join('')}</div>`;
+
+        return `
+          <div class="ml-card jewel-interactive rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-serenity-600">✦ Item #${idx + 1}</span>
+                  <h3 class="text-base font-extrabold text-slate-900">${escapeHTML(item.name)}</h3>
+                </div>
+                <span class="px-3 py-1 rounded-2xl bg-serenity-100 text-serenity-900 border border-serenity-300 text-base font-extrabold shrink-0">
+                  ${formatBRL(item.price)}
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">💎 ${escapeHTML(item.material)}</p>
+              <div class="pt-1">${variantsHTML}</div>
+            </div>
+
+            <button type="button" onclick="goSellCatalogItem('${item.id}')" class="ripple-effect w-full btn-serenity py-2.5 rounded-2xl text-xs font-extrabold">
+              + Vender Agora
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function goSellCatalogItem(itemId) {
+      switchTab('sell');
+      selectPosProduct(itemId);
+      showToast('Peça selecionada no caixa!', 'info');
+    }
+
+    function copyCatalogWhatsApp() {
+      let msg = `🩵 *CATÁLOGO — ${(appState.settings.storeName || 'Maria Lelis').toUpperCase()} ACESSÓRIOS* 🩵\n`;
+      msg += `✨ _Aço Inox 316L • Não escurece, não descasca, não desbota_\n\n`;
+      appState.catalog.forEach((item, idx) => {
+        msg += `*${idx + 1}. ${item.name} — ${formatBRL(item.price)}*\n`;
+        msg += `Material: ${item.material}\n`;
+        if (item.variants && item.variants.length && !(item.variants.length === 1 && item.variants[0] === 'Padrão')) {
+          msg += item.variants.map(v => `• ${v}`).join('\n') + '\n';
+        }
+        msg += '\n';
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = msg.trim();
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📲 Catálogo copiado! Agora é só colar no WhatsApp.');
+      } catch (e) {
+        showToast('Não foi possível copiar.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== ABA 3: RESUMO & GRÁFICOS ====================
+    function isDateInPeriod(isoDate, period) {
+      if (period === 'all') return true;
+      if (!isoDate) return false;
+      const todayStr = getTodayISO();
+      const [ty, tm, td] = todayStr.split('-').map(Number);
+      const todayObj = new Date(ty, tm - 1, td);
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const itemObj = new Date(y, m - 1, d);
+
+      if (period === 'today') return isoDate === todayStr;
+      if (period === 'week') {
+        const start = new Date(todayObj);
+        start.setDate(todayObj.getDate() - todayObj.getDay());
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        return itemObj >= start && itemObj <= end;
+      }
+      if (period === 'month') return y === ty && m === tm;
+      if (period === 'year') return y === ty;
+      return true;
+    }
+
+    function calcPeriodStats(period) {
+      const sales = appState.sales.filter(s => isDateInPeriod(s.date, period));
+      const expenses = appState.expenses.filter(e => isDateInPeriod(e.date, period));
+
+      const net = sales.reduce((acc, s) => acc + (Number(s.netTotal) || 0), 0);
+      const discounts = sales.reduce((acc, s) => acc + (Number(s.discountAmount) || 0), 0);
+      const items = sales.reduce((acc, s) => acc + (Number(s.qty) || 0), 0);
+      const totalExp = expenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+      const profit = net - totalExp;
+
+      return { sales, expenses, net, discounts, items, totalExp, profit };
+    }
+
+    function setSummaryPeriod(period) {
+      summaryPeriod = period;
+      document.querySelectorAll('.speriod-btn').forEach(btn => {
+        if (btn.dataset.speriod === period) {
+          btn.classList.add('bg-white', 'text-serenity-900', 'shadow-xs');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-serenity-900', 'shadow-xs');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      renderSummaryTab();
+    }
+
+    function renderSummaryTab() {
+      const titles = {
+        today: 'Resultado de Hoje (Diário)',
+        week: 'Resultado Desta Semana',
+        month: 'Resultado Deste Mês',
+        year: 'Resultado Deste Ano',
+        all: 'Resultado de Todo o Período'
+      };
+      document.getElementById('summary-period-title').textContent = titles[summaryPeriod] || 'Resumo';
+
+      const st = calcPeriodStats(summaryPeriod);
+      animateCounter(document.getElementById('sum-net'), st.net);
+      document.getElementById('sum-net-sub').textContent = `${st.items} ${st.items === 1 ? 'peça vendida' : 'peças vendidas'}`;
+      animateCounter(document.getElementById('sum-discounts'), st.discounts);
+      animateCounter(document.getElementById('sum-expenses'), st.totalExp);
+      document.getElementById('sum-expenses-sub').textContent = `${st.expenses.length} ${st.expenses.length === 1 ? 'gasto anotado' : 'gastos anotados'}`;
+
+      const profitEl = document.getElementById('sum-profit');
+      profitEl.className = `text-2xl font-extrabold mt-2 ${st.profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      animateCounter(profitEl, st.profit);
+
+      const horizons = [
+        { key: 'today', label: 'Hoje (Diário)' },
+        { key: 'week', label: 'Esta Semana' },
+        { key: 'month', label: 'Este Mês' },
+        { key: 'year', label: 'Este Ano' }
+      ];
+      document.getElementById('horizons-cards').innerHTML = horizons.map(h => {
+        const d = calcPeriodStats(h.key);
+        const active = summaryPeriod === h.key;
+        return `
+          <div onclick="setSummaryPeriod('${h.key}')" class="jewel-interactive cursor-pointer rounded-2xl p-4 border ${active ? 'border-2 border-serenity-600 bg-serenity-100/80' : 'border-silver-300 bg-serenity-50/50 hover:bg-white'}">
+            <div class="text-xs font-extrabold text-slate-900 mb-2">${h.label}</div>
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Vendido:</span><strong class="text-serenity-700">${formatBRL(d.net)}</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Gastos:</span><span class="text-rose-600 font-semibold">${formatBRL(d.totalExp)}</span></div>
+              <div class="flex justify-between pt-1 border-t border-serenity-200"><span class="font-bold text-slate-700">Sobrou:</span><strong class="${d.profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatBRL(d.profit)}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pieceMap = {};
+      appState.catalog.forEach(c => {
+        pieceMap[c.name] = { name: c.name, qty: 0, gross: 0, discounts: 0, net: 0 };
+      });
+      st.sales.forEach(s => {
+        if (!pieceMap[s.category]) pieceMap[s.category] = { name: s.category, qty: 0, gross: 0, discounts: 0, net: 0 };
+        const gross = Number(s.grossTotal) || (Number(s.netTotal) + Number(s.discountAmount));
+        pieceMap[s.category].qty += Number(s.qty) || 0;
+        pieceMap[s.category].gross += gross;
+        pieceMap[s.category].discounts += Number(s.discountAmount) || 0;
+        pieceMap[s.category].net += Number(s.netTotal) || 0;
+      });
+      const pieceList = Object.values(pieceMap).sort((a, b) => b.net - a.net);
+
+      document.getElementById('piece-breakdown-body').innerHTML = pieceList.map(p => `
+        <tr class="hover:bg-serenity-50/60 transition">
+          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHTML(p.name)}</td>
+          <td class="py-2.5 px-3 text-center font-semibold text-slate-700">${p.qty} un.</td>
+          <td class="py-2.5 px-3 text-right text-slate-600">${formatBRL(p.gross)}</td>
+          <td class="py-2.5 px-3 text-right text-amber-700">${p.discounts > 0 ? '-' + formatBRL(p.discounts) : 'R$ 0,00'}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${formatBRL(p.net)}</td>
+        </tr>
+      `).join('');
+
+      if (typeof Chart !== 'undefined') {
+        const activePieces = pieceList.filter(p => p.net > 0);
+        const ctx1 = document.getElementById('piecesChart');
+        if (piecesChartInstance) piecesChartInstance.destroy();
+
+        piecesChartInstance = new Chart(ctx1, {
+          type: 'doughnut',
+          data: {
+            labels: activePieces.length ? activePieces.map(p => p.name) : ['Sem vendas neste período'],
+            datasets: [{
+              data: activePieces.length ? activePieces.map(p => p.net) : [1],
+              backgroundColor: activePieces.length
+                ? ['#7FA9D9', '#A9C8EB', '#F48FB1', '#5D8CC4', '#81C784', '#FBBF24', '#B39DDB', '#4DD0E1']
+                : ['#E2E8F0'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '60%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } },
+              tooltip: {
+                enabled: activePieces.length > 0,
+                callbacks: { label: c => `${c.label}: ${formatBRL(c.parsed)}` }
+              }
+            }
+          }
+        });
+
+        const ctx2 = document.getElementById('cashflowChart');
+        if (cashflowChartInstance) cashflowChartInstance.destroy();
+
+        cashflowChartInstance = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: ['Vendas Líquidas', 'Descontos', 'Gastos', 'Lucro'],
+            datasets: [{
+              label: 'Valor (R$)',
+              data: [st.net, st.discounts, st.totalExp, Math.max(0, st.profit)],
+              backgroundColor: ['#7FA9D9', '#FBBF24', '#F43F5E', '#10B981'],
+              borderRadius: 12
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: c => formatBRL(c.parsed.y) } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { callback: v => 'R$ ' + v }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function copyClosingWhatsApp() {
+      const st = calcPeriodStats(summaryPeriod);
+      const title = document.getElementById('summary-period-title').textContent;
+      let msg = `🩵 *RESUMO — ${(appState.settings.storeName || 'Maria Lelis').toUpperCase()} ACESSÓRIOS*\n`;
+      msg += `📅 *${title}*\n\n`;
+      msg += `💎 Total Vendido: *${formatBRL(st.net)}* (${st.items} peças)\n`;
+      msg += `🏷️ Descontos Dados: *-${formatBRL(st.discounts)}*\n`;
+      msg += `💸 Gastos da Loja: *-${formatBRL(st.totalExp)}*\n`;
+      msg += `✅ *Sobrou no Caixa (Lucro): ${formatBRL(st.profit)}*`;
+
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📲 Fechamento copiado para colar no WhatsApp!');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // ==================== ABA 4: GASTOS DA LOJA ====================
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      const desc = document.getElementById('exp-desc').value.trim();
+      const category = document.getElementById('exp-category').value;
+      const amount = Math.max(0.01, Number(document.getElementById('exp-amount').value) || 0);
+      const date = document.getElementById('exp-date').value || getTodayISO();
+
+      appState.expenses.unshift({
+        id: 'e-' + Date.now(),
+        date,
+        category,
+        desc,
+        amount
+      });
+
+      saveState();
+      e.target.reset();
+      document.getElementById('exp-date').value = getTodayISO();
+      renderExpensesList();
+      showToast('💸 Gasto anotado com sucesso!');
+    }
+
+    function deleteExpenseById(id) {
+      openConfirmModal('Apagar este gasto?', 'Tem certeza que deseja excluir este gasto anotado?', () => {
+        appState.expenses = appState.expenses.filter(x => x.id !== id);
+        saveState();
+        renderExpensesList();
+        showToast('Gasto apagado.', 'info');
+      });
+    }
+
+    function renderExpensesList() {
+      const total = appState.expenses.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      document.getElementById('expenses-total-label').textContent = formatBRL(total);
+
+      const container = document.getElementById('expenses-list-container');
+      if (appState.expenses.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-8 text-center">Nenhum gasto anotado ainda.</p>`;
+        return;
+      }
+
+      const sorted = [...appState.expenses].sort((a, b) => b.date.localeCompare(a.date));
+      container.innerHTML = sorted.map(e => `
+        <div class="py-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-slate-900">${escapeHTML(e.desc)}</div>
+            <div class="text-slate-500 mt-0.5">${formatDateBR(e.date)} • ${escapeHTML(e.category)}</div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-sm font-extrabold text-rose-600">- ${formatBRL(e.amount)}</span>
+            <button type="button" onclick="deleteExpenseById('${e.id}')" title="Apagar gasto" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== ABA 5: AJUSTAR PAINEL ====================
+    function renderSettingsTab() {
+      document.getElementById('cfg-store-name').value = appState.settings.storeName || 'Maria Lelis';
+      if (appState.settings.customMain) document.getElementById('cfg-custom-main').value = appState.settings.customMain;
+      if (appState.settings.customDeep) document.getElementById('cfg-custom-deep').value = appState.settings.customDeep;
+
+      const list = document.getElementById('settings-catalog-list');
+      list.innerHTML = appState.catalog.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <strong class="text-slate-900">${escapeHTML(item.name)}</strong>
+            <span class="block text-[11px] text-slate-400">${escapeHTML((item.variants || []).join(', '))}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-slate-500">R$</span>
+            <input type="number" step="0.01" min="0" value="${Number(item.price).toFixed(2)}"
+              onchange="updateCatalogItemPrice('${item.id}', this.value)"
+              class="w-20 px-2 py-1 rounded-xl border border-silver-300 font-extrabold text-right text-serenity-800">
+            <button type="button" onclick="deleteCatalogItem('${item.id}')" title="Remover joia" class="p-1.5 text-slate-400 hover:text-rose-600">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveStoreIdentity() {
+      appState.settings.storeName = document.getElementById('cfg-store-name').value.trim() || 'Maria Lelis';
+      saveState();
+      applyTheme();
+    }
+
+    function handleAddCatalogItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-cat-name').value.trim();
+      const price = Math.max(0, Number(document.getElementById('new-cat-price').value) || 0);
+      const material = document.getElementById('new-cat-material').value.trim() || 'Aço inoxidável 316L';
+      const rawVars = document.getElementById('new-cat-variants').value;
+      const variants = rawVars.split(',').map(v => v.trim()).filter(Boolean);
+      if (variants.length === 0) variants.push('Padrão');
+
+      appState.catalog.push({
+        id: 'cat-' + Date.now(),
+        name,
+        price,
+        material,
+        variants
+      });
+
+      saveState();
+      e.target.reset();
+      document.getElementById('new-cat-material').value = 'Aço inoxidável 316L';
+      renderAll();
+      showToast(`"${name}" adicionado ao catálogo!`);
+    }
+
+    function updateCatalogItemPrice(id, newPrice) {
+      const item = appState.catalog.find(c => c.id === id);
+      if (!item) return;
+      item.price = Math.max(0, Number(newPrice) || 0);
+      saveState();
+      renderPosProducts();
+      renderCatalogGrid();
+      showToast(`Preço de "${item.name}" atualizado!`);
+    }
+
+    function deleteCatalogItem(id) {
+      const item = appState.catalog.find(c => c.id === id);
+      if (!item) return;
+      openConfirmModal('Remover joia do catálogo?', `Deseja remover "${item.name}" da lista? As vendas antigas continuam salvas.`, () => {
+        appState.catalog = appState.catalog.filter(c => c.id !== id);
+        saveState();
+        renderAll();
+        showToast('Joia removida do catálogo.', 'info');
+      });
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_maria_lelis_${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📥 Backup JSON exportado!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.catalog) || !Array.isArray(imported.sales)) {
+            throw new Error('Inválido');
+          }
+          appState = imported;
+          saveState();
+          applyTheme();
+          renderAll();
+          showToast('📤 Backup restaurado com sucesso!');
+        } catch (err) {
+          showToast('Arquivo de backup inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    function renderAll() {
+      renderPosProducts();
+      updatePosTotals();
+      renderTodaySales();
+      updateHeaderTodayTotal();
+      renderCatalogGrid();
+      renderExpensesList();
+      renderSummaryTab();
+      renderSettingsTab();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pos-sale-date').value = getTodayISO();
+      document.getElementById('exp-date').value = getTodayISO();
+      applyTheme();
+      selectPosProduct(appState.catalog[0]?.id || 'cat-1');
+      setSummaryPeriod('month');
+      renderAll();
+
+      requestAnimationFrame(() => {
+        const firstBtn = document.querySelector('.tab-btn.active-tab');
+        if (firstBtn) positionSlidingPill(firstBtn);
+      });
+    });
+  </script>
+</body>
+</html>
